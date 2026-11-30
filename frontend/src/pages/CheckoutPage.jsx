@@ -116,7 +116,9 @@ export function CheckoutPage() {
       <button type="button" disabled={busy} onClick={start} className="mt-6 w-full rounded-md bg-accent py-3 font-semibold text-white disabled:opacity-60">
         {busy ? 'Opening Razorpay…' : 'Pay with Razorpay'}
       </button>
-      <p className="mt-3 text-xs text-mute">Razorpay opens for this amount. Closing it cancels the order and returns the stock.</p>
+      <p className="mt-3 text-xs text-mute">
+        Razorpay opens for this amount. Closing it cancels the order and returns the stock.
+      </p>
     </div>
   )
 }

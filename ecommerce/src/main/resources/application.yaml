@@ -6,18 +6,16 @@ spring:
     name: ecommerce
 
   datasource:
-    url: jdbc:h2:file:./data/northline;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: ""
-
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:qshop_db}
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:12345}
+    driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: update
-    open-in-view: false
     properties:
       hibernate:
-        format_sql: false
+        dialect: org.hibernate.dialect.MySQLDialect
 
   servlet:
     multipart:
@@ -31,7 +29,7 @@ app:
   upload:
     dir: uploads/products
   razorpay:
-    key-id: ${RAZORPAY_KEY_ID:}
-    key-secret: ${RAZORPAY_KEY_SECRET:}
+    key-id: ${RAZORPAY_KEY_ID:rzp_test_U5XKN3pn8wYgZZ}
+    key-secret: ${RAZORPAY_KEY_SECRET:BhZzkKwxHDiSx8E6Cyv3jX6M}
     currency: INR
     base-url: ${RAZORPAY_BASE_URL:https://api.razorpay.com}
