@@ -1,0 +1,6 @@
+.env
+frontend/node_modules/
+frontend/dist/
+ecommerce/target/
+ecommerce/data/
+ecommerce/uploads/

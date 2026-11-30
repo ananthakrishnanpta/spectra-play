@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:northline;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: northline-test-secret-key-32bytes-ok
+    expiration-ms: 3600000
+  upload:
+    dir: ${java.io.tmpdir}/northline-test-uploads
+  razorpay:
+    key-id: ""
+    key-secret: ""
+    currency: INR
